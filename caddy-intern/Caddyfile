@@ -1,18 +1,18 @@
 {
-  acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
 }
 
-arcane.internal.{env.DOMAIN} {
-  reverse_proxy 192.168.50.2:3552
+arcane.internal.{$DOMAIN} {
+	reverse_proxy 192.168.50.2:3552
 }
 
-router.internal.{env.DOMAIN} {
-  reverse_proxy 192.168.50.1:8443 {
-    header_up Host 192.168.50.1:8443
-    header_up Origin https://192.168.50.1:8443
-    header_up Referer https://192.168.50.1:8443/
-    transport http {
-      tls_insecure_skip_verify
-    }
-  }
+router.internal.{$DOMAIN} {
+	reverse_proxy https://192.168.50.1:8443 {
+		header_up Host 192.168.50.1:8443
+		header_up Origin https://192.168.50.1:8443
+		header_up Referer https://192.168.50.1:8443/
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
 }
