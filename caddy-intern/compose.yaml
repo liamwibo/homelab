@@ -1,0 +1,14 @@
+caddy-extern:
+    image: caddybuilds/caddy-cloudflare:alpine
+    container_name: caddy-extern
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "192.168.50.5:80:80"
+      - "192.168.50.5:443:443"
+      - "192.168.50.5:443:443/udp"
+    volumes:
+      - ./conf-extern:/etc/caddy
+      - caddy_extern_data:/data
+      - caddy_extern_config:/config
