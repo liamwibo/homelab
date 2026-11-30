@@ -13,7 +13,7 @@ services:
       - "192.168.50.5:443:443"
       - "192.168.50.5:443:443/udp"
     volumes:
-      - ${DOCKER_DATA_DIR}/caddy/Caddyfile:/etc/caddy/Caddyfile
+      - ./Caddyfile:/etc/caddy/Caddyfile
       - ${DOCKER_DATA_DIR}/caddy/site:/srv
       - caddy_intern_data:/data
       - caddy_intern_config:/config
