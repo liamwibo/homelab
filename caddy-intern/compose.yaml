@@ -8,9 +8,9 @@ services:
     environment:
       - CLOUDFLARE_API_TOKEN=${TOKEN}
     ports:
-      - "192.168.50.4:80:80"
-      - "192.168.50.4:443:443"
-      - "192.168.50.4:443:443/udp"
+      - "192.168.50.5:80:80"
+      - "192.168.50.5:443:443"
+      - "192.168.50.5:443:443/udp"
     volumes:
       - ${DOCKER_DATA_DIR}/caddy/Caddyfile:/etc/caddy/Caddyfile
       - ${DOCKER_DATA_DIR}/caddy/site:/srv
