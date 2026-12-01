@@ -20,7 +20,7 @@ netflix.{$DOMAIN} {
     }
 
 	handle {
-        respond error 403
+        error 403
     }
 
 	handle_errors {
