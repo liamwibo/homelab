@@ -1,7 +1,7 @@
 services:
-  caddy-intern:
+  caddy-extern:
     image: caddybuilds/caddy-cloudflare:alpine
-    container_name: caddy-intern
+    container_name: caddy-extern
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
