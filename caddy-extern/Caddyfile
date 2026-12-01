@@ -16,6 +16,10 @@ netflix.{$DOMAIN} {
         reverse_proxy 192.168.50.3:3000
     }
 
+	handle / {
+        redir /jellyfin/ 302
+    }
+
 	handle {
         respond "Access denied" 403
     }
