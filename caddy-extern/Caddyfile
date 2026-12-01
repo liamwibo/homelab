@@ -2,22 +2,12 @@
 	acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
 }
 
-(error_pages) {
-    handle_errors {
-        root * /etc/caddy/errors
-        rewrite * /error.html
-        templates
-        file_server
-    }
-}
 
 pass.{$DOMAIN} {
-	import error_pages
 	reverse_proxy 192.168.50.2:8004
 }
 
 netflix.{$DOMAIN} {
-	import error_pages
 	redir / /jellyfin/ 302
 
     @bypass {
@@ -32,4 +22,14 @@ netflix.{$DOMAIN} {
 	handle {
         respond error 403
     }
+
+	handle_errors {
+        @403 expression {err.status_code} == 403
+        handle @403 {
+            root * /etc/caddy/errors
+            rewrite * /403.html
+            file_server
+        }
+    }
+}
 }
