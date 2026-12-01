@@ -1,0 +1,7 @@
+{
+	acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+}
+
+pass.{$DOMAIN} {
+	reverse_proxy 192.168.50.2:8004
+}

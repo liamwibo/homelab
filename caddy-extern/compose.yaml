@@ -1,0 +1,23 @@
+services:
+  caddy-extern:
+    image: caddybuilds/caddy-cloudflare:alpine
+    container_name: caddy-extern
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - CLOUDFLARE_API_TOKEN=${TOKEN}
+      - DOMAIN=${DOMAIN}
+    ports:
+      - "192.168.50.4:80:80"
+      - "192.168.50.4:443:443"
+      - "192.168.50.4:443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ${DOCKER_DATA_DIR}/caddy-extern/site:/srv
+      - caddy_extern_data:/data
+      - caddy_extern_config:/config
+
+volumes:
+  caddy_extern_data:
+  caddy_extern_config:
