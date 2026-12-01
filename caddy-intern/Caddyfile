@@ -11,7 +11,7 @@ aiostreams.internal.{$DOMAIN} {
 }
 
 aiometadata.internal.{$DOMAIN} {
-	reverse_proxy 192.168.50.3:3000
+	reverse_proxy 192.168.50.3:3232
 }
 
 
