@@ -16,8 +16,6 @@ netflix.{$DOMAIN} {
         reverse_proxy 192.168.50.3:3000
     }
 
-        reverse_proxy localhost:3000
-    }
 	handle {
         respond "Access denied" 403
     }
