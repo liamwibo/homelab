@@ -8,7 +8,7 @@ pass.{$DOMAIN} {
 
 netflix.{$DOMAIN} {
     @bypass {
-        path /jellyfin/* /jellyfin-web/*
+        path /jellyfin/* /jellyfin-web/* logo.png
         not path */configure/*
     }
 
