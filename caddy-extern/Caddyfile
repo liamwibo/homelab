@@ -7,6 +7,22 @@ pass.{$DOMAIN} {
 	reverse_proxy 192.168.50.2:8004
 }
 
+aiometadata.{$DOMAIN} {
+
+    @bypass {
+        path /stremio/*
+        not path */configure/*
+    }
+
+    handle @bypass {
+        reverse_proxy 192.168.50.3:3232
+    }
+
+	handle {
+        error 403
+    }
+}
+
 netflix.{$DOMAIN} {
 	redir / /jellyfin/ 302
 

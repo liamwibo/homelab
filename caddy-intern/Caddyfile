@@ -10,6 +10,10 @@ aiostreams.internal.{$DOMAIN} {
 	reverse_proxy 192.168.50.3:3000
 }
 
+aiometadata.internal.{$DOMAIN} {
+	reverse_proxy 192.168.50.3:3000
+}
+
 
 router.internal.{$DOMAIN} {
 	reverse_proxy https://192.168.50.1:8443 {
