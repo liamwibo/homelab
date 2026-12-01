@@ -2,13 +2,24 @@
 	acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
 }
 
+(error_pages) {
+    handle_errors {
+        root * /etc/caddy/errors
+        rewrite * /error.html
+        templates
+        file_server
+    }
+}
+
 pass.{$DOMAIN} {
+	import error_pages
 	reverse_proxy 192.168.50.2:8004
 }
 
 netflix.{$DOMAIN} {
+	import error_pages
 	redir / /jellyfin/ 302
-	
+
     @bypass {
         path /jellyfin/* /jellyfin-web/* /logo.png
         not path */configure/*
@@ -19,6 +30,6 @@ netflix.{$DOMAIN} {
     }
 
 	handle {
-        respond "Access denied" 403
+        respond error 403
     }
 }

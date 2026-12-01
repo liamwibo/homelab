@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>{err.status_code} - {err.status_text}</title>
+    <style>
+        body { background: #141414; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { text-align: center; border: 1px solid #333; padding: 2rem 3rem; border-radius: 8px; background: #1f1f1f; }
+        h1 { color: #e50914; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>{err.status_code} — {err.status_text}</h1>
+        <p>Deze pagina is niet beschikbaar of je hebt geen toegang.</p>
+    </div>
+</body>
+</html>
