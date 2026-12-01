@@ -6,7 +6,7 @@ pass.{$DOMAIN} {
 	reverse_proxy 192.168.50.2:8004
 }
 
-aiostreams.{$DOMAIN} {
+netflix.{$DOMAIN} {
     @bypass {
         path /stremio/* /api/v1/* /logo.png
         not path */configure/*
@@ -16,19 +16,9 @@ aiostreams.{$DOMAIN} {
         reverse_proxy 192.168.50.3:3000
     }
 
-    # Al het overige (inclusief */configure/*) gaat langs authenticatie
-    handle {
-        # OPTIE A: Ingebouwde Basic Auth (verwijder als je Optie B gebruikt)
-        basic_auth {
-            gebruikersnaam $2a$14$...jouw_gehashte_wachtwoord...
-        }
-
-        # OPTIE B: Externe Forward Auth (bijv. Authelia, Authentik of Tinyauth)
-        # forward_auth authelia:9091 {
-        #     uri /api/authz/forward-auth
-        #     copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
-        # }
-
         reverse_proxy localhost:3000
+    }
+	handle {
+        respond "Access denied" 403
     }
 }
