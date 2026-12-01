@@ -22,13 +22,4 @@ netflix.{$DOMAIN} {
 	handle {
         error 403
     }
-
-	handle_errors {
-        @403 expression {err.status_code} == 403
-        handle @403 {
-            root * /etc/caddy/errors
-            rewrite * /error.html
-            file_server
-        }
-    }
 }
