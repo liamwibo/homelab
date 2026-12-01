@@ -6,8 +6,6 @@ services:
     ports:
       - "3232:3232"
     init: true
-    env_file:
-      - .env
     volumes:
       - ${DOCKER_DATA_DIR}/aiometadata/data:/app/addon/data
     depends_on:
