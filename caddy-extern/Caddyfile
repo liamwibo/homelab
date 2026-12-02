@@ -14,7 +14,7 @@ aiometadata.{$DOMAIN} {
         not path */configure/*
     }
 
-    handle @bypass {3
+    handle @bypass {
         reverse_proxy 192.168.50.3:3232
     }
 
