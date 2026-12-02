@@ -14,7 +14,7 @@ aiometadata.{$DOMAIN} {
         not path */configure/*
     }
 
-    handle @bypass {
+    handle @bypass {3
         reverse_proxy 192.168.50.3:3232
     }
 
@@ -27,7 +27,7 @@ netflix.{$DOMAIN} {
 	redir / /jellyfin/ 302
 
     @bypass {
-        path /jellyfin/* /jellyfin-web/* /logo.png /api/v1/*
+        path /jellyfin/* /jellyfin-web/* /logo.png /api/v1/* /icon0.svg /favicon.ico /web-app-manifest-192x192.png
         not path */configure/*
     }
 
