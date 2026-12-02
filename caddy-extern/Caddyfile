@@ -39,3 +39,7 @@ netflix.{$DOMAIN} {
         error 403
     }
 }
+
+hoass.{$DOMAIN} {
+	reverse_proxy 192.168.50.2:8123
+}
